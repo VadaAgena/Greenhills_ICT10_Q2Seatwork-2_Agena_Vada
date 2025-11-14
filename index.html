@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabulosa Academy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="https://pyscript.net/releases/2024.5.1/core.js"></script>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.5.1/core.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--secondary);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+        
+        .footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .page-section {
+            display: none;
+        }
+        
+        .active-section {
+            display: block;
+        }
+        
+        .club-member-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .set-operation {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        
+        .set-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-school me-2"></i>Fabulosa Academy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showSection('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('gwa')">GWA Calculator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('clubs')">School Clubs</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="page-section active-section">
+        <div class="hero-section">
+            <div class="container">
+                <h1 class="display-4 mb-4">Welcome to Fabulosa Academy!</h1>
+                <p class="lead mb-4">Excellence in Education Since 1950</p>
+                <a href="#" class="btn btn-primary btn-lg" onclick="showSection('gwa')">Calculate Your GWA</a>
+            </div>
+        </div>
+
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Academic Excellence</h3>
+                            <p class="card-text">Our curriculum is designed to challenge students and prepare them for higher education.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Vibrant Community</h3>
+                            <p class="card-text">Join our diverse community of learners, educators, and staff working together.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <i class="fas fa-futbol fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Extracurricular Activities</h3>
+                            <p class="card-text">From sports to arts, we offer numerous opportunities for students to explore their passions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-8 mx-auto">
+                    <h2 class="text-center mb-4">About Our School</h2>
+                    <p class="lead text-center">Fabulosa Academy has been providing quality education for over seven decades. Our mission is to foster intellectual growth, creativity, and character development in a supportive and inclusive environment.</p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-check-circle text-success me-2"></i>Our Values</h4>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-angle-right me-2"></i>Academic Excellence</li>
+                                <li><i class="fas fa-angle-right me-2"></i>Integrity and Respect</li>
+                                <li><i class="fas fa-angle-right me-2"></i>Community Engagement</li>
+                                <li><i class="fas fa-angle-right me-2"></i>Lifelong Learning</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-chart-line text-primary me-2"></i>By The Numbers</h4>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-angle-right me-2"></i>98% Graduation Rate</li>
+                                <li><i class="fas fa-angle-right me-2"></i>15+ Student Clubs</li>
+                                <li><i class="fas fa-angle-right me-2"></i>25:1 Student-Teacher Ratio</li>
+                                <li><i class="fas fa-angle-right me-2"></i>85% College Acceptance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GWA Calculator Section -->
+    <section id="gwa" class="page-section">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h2 class="text-center"><i class="fas fa-calculator me-2"></i>Student Grade Calculator</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="gradeForm">
+                                <!-- Student Information -->
+                                <div class="mb-4">
+                                    <h4 class="border-bottom pb-2">Student Information</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label for="firstName" class="form-label">First Name</label>
+                                            <input type="text" class="form-control" id="firstName" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="lastName" class="form-label">Last Name</label>
+                                            <input type="text" class="form-control" id="lastName" required>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-3">
+                                        <div class="col-md-6">
+                                            <label for="studentId" class="form-label">Student ID</label>
+                                            <input type="text" class="form-control" id="studentId">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Grades Input -->
+                                <div class="mb-4">
+                                    <h4 class="border-bottom pb-2">Subject Grades</h4>
+                                    <div id="subjectsContainer">
+                                        <!-- Subjects will be dynamically added here -->
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button type="button" class="btn btn-success btn-lg" id="calculateBtn">
+                                        <i class="fas fa-calculator me-2"></i>Calculate Grades
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <!-- Results Section -->
+                            <div id="results" class="mt-5" style="display: none;">
+                                <h4 class="border-bottom pb-2">Grade Summary</h4>
+                                <div id="studentInfo"></div>
+                                <div class="table-responsive mt-3">
+                                    <table class="table table-striped" id="gradesTable">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Subject</th>
+                                                <th>Units</th>
+                                                <th>Grade</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="gradesTableBody">
+                                            <!-- Grades will be dynamically added here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="alert alert-info mt-3" id="gwaResult">
+                                    <!-- GWA will be displayed here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- School Clubs Section -->
+    <section id="clubs" class="page-section">
+        <div class="container mt-5">
+            <h1 class="text-center mb-5">School Club Information</h1>
+            
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h3><i class="fas fa-computer me-2"></i>ICT Club</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>The ICT Club explores the exciting world of coding, programming, and computing. Members design, build, and program computers to complete various challenges.</p>
+                            <p><strong>Meeting Schedule:</strong> Tuesdays, 2:30 PM - 3:30 PM</p>
+                            <p><strong>Advisor:</strong> Mr. Johnson</p>
+                            <div class="club-member-list">
+                                <h5>Members:</h5>
+                                <ul id="ictMembers" class="list-group">
+                                    <!-- ICT club members will be populated by PyScript -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h3><i class="fas fa-pencil me-2"></i>Art Club</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>The English Club provides a creative space for students to explore various linguistic and literary mediums, from reading and writing to essays and communication arts.</p>
+                            <p><strong>Meeting Schedule:</strong> Thursdays, 3:00 PM - 4:00 PM</p>
+                            <p><strong>Advisor:</strong> Ms. Garcia</p>
+                            <div class="club-member-list">
+                                <h5>Members:</h5>
+                                <ul id="englishMembers" class="list-group">
+                                    <!-- English club members will be populated by PyScript -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header bg-warning text-dark">
+                            <h3><i class="fas fa-chart-venn me-2"></i>Club Membership Analysis</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="set-operation">
+                                        <div class="set-title">Students in at least one club</div>
+                                        <div id="anyClub" class="club-member-list">
+                                            <!-- Will be populated by PyScript -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="set-operation">
+                                        <div class="set-title">Students in both clubs</div>
+                                        <div id="bothClubs" class="club-member-list">
+                                            <!-- Will be populated by PyScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="set-operation">
+                                        <div class="set-title">Students only in ICT Club</div>
+                                        <div id="onlyIct" class="club-member-list">
+                                            <!-- Will be populated by PyScript -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="set-operation">
+                                        <div class="set-title">Students only in English Club</div>
+                                        <div id="onlyEnglish" class="club-member-list">
+                                            <!-- Will be populated by PyScript -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="set-operation">
+                                        <div class="set-title">Students in exactly one club</div>
+                                        <div id="exactlyOne" class="club-member-list">
+                                            <!-- Will be populated by PyScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Fabulosa Academy</h5>
+                    <p>331 Fruitvale Avenue<br>Bakersfield, CA 906332<br>Phone: 661-777-555</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white" onclick="showSection('home')">Home</a></li>
+                        <li><a href="#" class="text-white" onclick="showSection('gwa')">GWA Calculator</a></li>
+                        <li><a href="#" class="text-white" onclick="showSection('clubs')">School Clubs</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <div class="text-center">
+                <p>&copy; 2025 Fabulosa Academy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PyScript for club operations -->
+    <py-script>
+        # Define club members
+        ict_club = {"Alex Johnson", "Bella Davis", "Carlos Rodriguez", "Diana Smith", "Ethan Williams", "Fiona Brown"}
+        english_club = {"Carlos Rodriguez", "Diana Smith", "George Miller", "Hannah Wilson", "Ian Moore", "Julia Taylor"}
+
+        # Set operations
+        any_club = ict_club.union(english_club)
+        both_clubs = ict_club.intersection(english_club)
+        only_ict = ict_club.difference(english_club)
+        only_english = english_club.difference(ict_club)
+        exactly_one = ict_club.symmetric_difference(english_club)
+
+        # Display functions
+        def display_members(member_set, element_id):
+            element = Element(element_id)
+            html_content = ""
+            for member in sorted(member_set):
+                html_content += f'<li class="list-group-item">{member}</li>'
+            element.write(html_content)
+
+        # Display all sets
+        display_members(robotics_club, "ictMembers")
+        display_members(art_club, "englishMembers")
+        display_members(any_club, "anyClub")
+        display_members(both_clubs, "bothClubs")
+        display_members(only_robotics, "onlyIct")
+        display_members(only_art, "onlyEnglish")
+        display_members(exactly_one, "exactlyOne")
+    </py-script>
